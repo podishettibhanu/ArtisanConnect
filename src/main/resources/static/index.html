@@ -1,0 +1,868 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>ARTISAN CONNECT Online Marketplace for Traditional Handmade Products</title>
+ <!-- Google Fonts: Playfair Display for traditional elegance & Poppins for crisp readability -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+ <!-- Top Cultural Announcement Strip -->
+ <div class="top-banner">
+ <span>100% Direct-from-Artisan</span> - Zero Middlemen - GI-Tagged Heritage Crafts Across India - Free Shipping Above Rs.999
+ </div>
+
+ <!-- ========================================================================
+ STICKY NAVIGATION BAR
+ ======================================================================== -->
+ <header class="navbar">
+ <div class="container nav-inner">
+ <!-- Brand Logo -->
+ <div class="brand" onclick="navigateTo('home')">
+ <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <circle cx="24" cy="24" r="22" fill="#C85A32" fill-opacity="0.12" stroke="#C85A32" stroke-width="2"/>
+ <path d="M24 6C26.5 12 31 15 38 16C32 19 29 24 30 31C25 27 23 27 18 31C19 24 16 19 10 16C17 15 21.5 12 24 6Z" fill="#E67E22"/>
+ <path d="M17 29C17 25.5 31 25.5 31 29L29 38C29 39.6 27.6 41 26 41H22C20.4 41 19 39.6 19 38L17 29Z" fill="#3E2723"/>
+ <circle cx="24" cy="19" r="3" fill="#FAF6F0"/>
+ </svg>
+ <div class="brand-text">
+ <span class="brand-title">ARTISAN CONNECT</span>
+ <span class="brand-sub">Heritage Handmade Marketplace</span>
+ </div>
+ </div>
+
+ <!-- Desktop Navigation Links -->
+ <ul class="nav-links" id="desktopNavLinks">
+ <li><a href="javascript:void(0)" class="nav-link active" data-view="home" onclick="navigateTo('home')">Home</a></li>
+ <li><a href="javascript:void(0)" class="nav-link" data-view="products" onclick="navigateTo('products')">Products</a></li>
+ <li><a href="javascript:void(0)" class="nav-link" data-view="categories" onclick="navigateTo('categories')">Categories</a></li>
+ <li><a href="javascript:void(0)" class="nav-link" data-view="about" onclick="navigateTo('about')">About Us</a></li>
+ <li><a href="javascript:void(0)" class="nav-link" data-view="contact" onclick="navigateTo('contact')">Contact</a></li>
+  <li id="navOrdersLi" style="display:none;"><a href="javascript:void(0)" class="nav-link" id="navOrdersLink" data-view="my-orders" onclick="navigateTo('my-orders')">My Orders</a></li>
+ <li><a href="javascript:void(0)" class="nav-link" id="adminNavLink" data-view="admin" onclick="navigateTo('admin')" style="display:none;">Admin</a></li>
+ </ul>
+
+ <!-- Right Action Buttons -->
+ <div class="nav-actions">
+ <button class="studio-pill" onclick="openArtisanStudio()" title="Open Artisan Seller Dashboard">
+ Artisan Studio
+ </button>
+
+ <button class="icon-btn" onclick="navigateTo('wishlist')" title="Wishlist" aria-label="Wishlist">
+ &#9825;
+ <span class="badge-count" id="wishlistBadge">0</span>
+ </button>
+
+ <button class="icon-btn" onclick="navigateTo('cart')" title="Shopping Cart" aria-label="Shopping Cart">
+ &#128722;
+ <span class="badge-count" id="cartBadge">0</span>
+ </button>
+
+ <button class="btn btn-primary btn-sm" id="authNavBtn" onclick="handleAuthButtonClick()">
+ Login
+ </button>
+
+  <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+ 
+ &#9776;</button>
+ </div>
+ </div>
+
+ <!-- Mobile Dropdown Navigation -->
+ <div class="mobile-menu" id="mobileMenu">
+ <a href="javascript:void(0)" class="nav-link" onclick="navigateTo('home'); toggleMobileMenu()">Home</a>
+ <a href="javascript:void(0)" class="nav-link" onclick="navigateTo('products'); toggleMobileMenu()">Products</a>
+ <a href="javascript:void(0)" class="nav-link" onclick="navigateTo('categories'); toggleMobileMenu()">Categories</a>
+ <a href="javascript:void(0)" class="nav-link" onclick="navigateTo('about'); toggleMobileMenu()">About Us</a>
+ <a href="javascript:void(0)" class="nav-link" onclick="navigateTo('contact'); toggleMobileMenu()">Contact</a>
+  <a href="javascript:void(0)" class="nav-link" id="mobileOrdersLink" data-view="my-orders" style="display:none;" onclick="navigateTo('my-orders'); toggleMobileMenu()">My Orders</a>
+ <a href="javascript:void(0)" class="nav-link" id="adminMobileNavLink" data-view="admin" style="display:none;" onclick="navigateTo('admin'); toggleMobileMenu()">Admin Dashboard</a>
+ <a href="javascript:void(0)" class="nav-link" style="color: var(--terracotta); font-weight: 600;" onclick="openArtisanStudio(); toggleMobileMenu()"> Artisan Studio Dashboard</a>
+ </div>
+ </header>
+
+ <!-- ========================================================================
+ MAIN SINGLE-PAGE APPLICATION VIEWS
+ ======================================================================== -->
+ <main>
+
+ <!-- ======================================================================
+ VIEW 1: HOME PAGE
+ ====================================================================== -->
+ <section id="view-home" class="view-section active">
+ <!-- Hero Banner -->
+ <div class="hero">
+ <!-- Intricate Decorative SVG Mandala Watermark -->
+ <svg class="hero-mandala-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <circle cx="100" cy="100" r="92" stroke="#F5B041" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <circle cx="100" cy="100" r="74" stroke="#F5B041" stroke-width="1.2"/>
+ <circle cx="100" cy="100" r="54" stroke="#F5B041" stroke-width="1.5"/>
+ <circle cx="100" cy="100" r="32" stroke="#F5B041" stroke-width="1.2"/>
+ <path d="M100 8L114 48L154 34L134 72L174 86L136 104L164 138L122 134L126 176L100 142L74 176L78 134L36 138L64 104L26 86L66 72L46 34L86 48L100 8Z" stroke="#F5B041" stroke-width="1.3"/>
+ </svg>
+
+ <div class="container hero-grid">
+ <div>
+ <div class="hero-badge">Direct From Master Craftspeople of India</div>
+ <h1>Discover the Beauty of <span>Handmade Crafts</span></h1>
+ <p>
+ Every piece tells a story of centuries-old tradition, patience, and artistry. Support local Indian artisans directly - eliminating middlemen and bringing authentic heritage into your modern home.
+ </p>
+ <div class="hero-cta-group">
+ <button class="btn btn-primary" onclick="navigateTo('products')">
+ Explore Marketplace
+ </button>
+ <button class="btn btn-outline-light" onclick="document.getElementById('artisanSpotlightSection').scrollIntoView({behavior:'smooth'})">
+ Meet Our Artisans
+ </button>
+ </div>
+ <div class="hero-stats">
+ <div class="stat-item">
+ <h4>500+</h4>
+ <span>Verified Artisans</span>
+ </div>
+ <div class="stat-item">
+ <h4>18+</h4>
+ <span>GI Craft Clusters</span>
+ </div>
+ <div class="stat-item">
+ <h4>100%</h4>
+ <span>Fair Trade Direct</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="hero-showcase-card">
+ <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80" alt="Handcrafted Terracotta & Blue Pottery" onerror="this.src='https://placehold.co/600x400/C85A32/FFFFFF?text=Handcrafted+Art'">
+ <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+ <div>
+ <span style="font-size:0.75rem; color:#F5B041; text-transform:uppercase; letter-spacing:1px;"> Artisan Spotlight - Jaipur</span>
+ <h3 style="color:#FFF; font-size:1.2rem;">Jaipur Blue Pottery & Terracotta</h3>
+ </div>
+ <button class="btn btn-primary btn-sm" onclick="filterByCategory('Pottery')">Shop Pottery</button>
+ </div>
+ </div>
+ </div>
+ <div class="hero-jaali-strip"></div>
+ </div>
+
+ <!-- Popular Categories Section -->
+ <div class="section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Curated Craft Traditions</span>
+ <h2>Popular Categories</h2>
+ <p>Explore Indias diverse artistic heritage across six timeless handmade disciplines.</p>
+ <div class="motif-divider"><span></span>-<span></span></div>
+ </div>
+ <div class="categories-grid" id="homeCategoriesGrid"></div>
+ </div>
+ </div>
+
+ <!-- Featured Handmade Products -->
+ <div class="section-pad" style="padding-top: 1rem;">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Handpicked Treasures</span>
+ <h2>Featured Handmade Products</h2>
+ <p>Authentic creations crafted in small batches by master artisans across rural India.</p>
+ <div class="motif-divider"><span></span>-<span></span></div>
+ </div>
+ <div class="products-grid" id="featuredProductsGrid"></div>
+ <div style="text-align: center; margin-top: 2.5rem;">
+ <button class="btn btn-secondary" onclick="navigateTo('products')">
+ View All Marketplace Products
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Editorial Artisan Stories & Craft Spotlight -->
+ <div class="section-pad" id="artisanSpotlightSection" style="padding-top: 1rem;">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Faces Behind The Craft</span>
+ <h2>Artisan Stories & Craft Spotlight</h2>
+ <p>Meet the master craftspeople keeping generations of Indian heritage alive without middlemen.</p>
+ <div class="motif-divider"><span></span>-<span></span></div>
+ </div>
+
+ <div class="stories-grid">
+ <div class="story-card reveal-item">
+ <div class="story-banner">
+ <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80" alt="Rameshwar Kumhar Pottery">
+ <span class="story-region-tag"> Sanganer, Jaipur - 32 Yrs Heritage</span>
+ </div>
+ <div class="story-content">
+ <h3 style="font-size:1.25rem; margin-bottom:0.4rem;">Rameshwar Kumhar</h3>
+ <p style="font-size:0.86rem; color:var(--brown-medium); margin-bottom:1rem;">
+ "Instead of selling to wholesale brokers at 25% value, Artisan Connect lets families across India order our quartz-glazed Blue Pottery directly from our kiln."
+ </p>
+ <button class="btn btn-secondary btn-sm" style="margin-top:auto; align-self:flex-start;" onclick="filterByCategory('Pottery')">Explore Pottery Collection </button>
+ </div>
+ </div>
+
+ <div class="story-card reveal-item">
+ <div class="story-banner">
+ <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80" alt="Sunita Devi Madhubani">
+ <span class="story-region-tag"> Jitwarpur, Bihar - 25 Yrs Heritage</span>
+ </div>
+ <div class="story-content">
+ <h3 style="font-size:1.25rem; margin-bottom:0.4rem;">Sunita Devi</h3>
+ <p style="font-size:0.86rem; color:var(--brown-medium); margin-bottom:1rem;">
+ Leading a 14-women Mithila painting collective, Sunita prepares natural pigments from turmeric, indigo, and palash flowers on handmade cotton paper.
+ </p>
+ <button class="btn btn-secondary btn-sm" style="margin-top:auto; align-self:flex-start;" onclick="filterByCategory('Paintings')">Explore Folk Paintings </button>
+ </div>
+ </div>
+
+ <div class="story-card reveal-item">
+ <div class="story-banner">
+ <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80" alt="Pochampally Ikat Weavers">
+ <span class="story-region-tag"> Pochampally, Telangana - GI-Tagged</span>
+ </div>
+ <div class="story-content">
+ <h3 style="font-size:1.25rem; margin-bottom:0.4rem;">Bhoodan Pochampally Looms</h3>
+ <p style="font-size:0.86rem; color:var(--brown-medium); margin-bottom:1rem;">
+ Renowned worldwide for mathematical resist-dyeing precision, every Double Ikat weave takes up to 18 days of meticulous hand-loom craftsmanship.
+ </p>
+ <button class="btn btn-secondary btn-sm" style="margin-top:auto; align-self:flex-start;" onclick="filterByCategory('Handloom and Textiles')">Explore Handloom Sarees </button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Why Choose Artisan Connect -->
+ <div class="section-pad why-section">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Our Social Impact</span>
+ <h2>Why Choose Artisan Connect?</h2>
+ <p>We bridge the digital divide between rural craftspeople and conscious global buyers.</p>
+ </div>
+ <div class="why-grid">
+ <div class="why-card reveal-item">
+ <div class="why-icon">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+ </div>
+ <h3>Direct From Artisans</h3>
+ <p>Zero middlemen or exploitative brokers. Your purchase goes straight to the creator's workshop.</p>
+ </div>
+ <div class="why-card reveal-item">
+ <div class="why-icon">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+ </div>
+ <h3>100% Authentic Handmade</h3>
+ <p>Every product is handcrafted using traditional tools, natural dyes, and sustainable local materials.</p>
+ </div>
+ <div class="why-card reveal-item">
+ <div class="why-icon">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8 10h8M8 14h8"/></svg>
+ </div>
+ <h3>Fair Trade Pricing</h3>
+ <p>Artisans set their own fair prices, ensuring sustainable livelihoods for entire craft families.</p>
+ </div>
+ <div class="why-card reveal-item">
+ <div class="why-icon">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+ </div>
+ <h3>Preserving Living Heritage</h3>
+ <p>Help keep endangered Indian art forms like Dokra, Madhubani, and Channapatna alive for future generations.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ======================================================================
+ VIEW 2: ALL PRODUCTS & MARKETPLACE (CUSTOMER SECTION)
+ ====================================================================== -->
+ <section id="view-products" class="view-section section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Artisan Marketplace</span>
+ <h2>Explore Handmade Creations</h2>
+ <p>Search, filter by craft category, or adjust your budget to find unique handmade pieces.</p>
+ </div>
+
+ <!-- Search & Filter Toolbar -->
+ <div class="filter-panel">
+ <div class="filter-top-row">
+ <div>
+ <label class="filter-label" for="searchInput">Search Products or Artisans</label>
+ <input type="text" id="searchInput" placeholder="Search e.g. Madhubani, Vase, Silk, Wood, Brass..." oninput="applyProductFilters()">
+ </div>
+ <div>
+ <label class="filter-label" for="priceRangeInput">
+ Max Price: <strong style="color:var(--terracotta);">Rs. <span id="priceRangeVal">10000</span></strong>
+ </label>
+ <input type="range" id="priceRangeInput" min="300" max="10000" step="100" value="10000" oninput="updatePriceLabel(); applyProductFilters()">
+ </div>
+ <div>
+ <label class="filter-label" for="sortSelect">Sort By</label>
+ <select id="sortSelect" onchange="applyProductFilters()">
+ <option value="featured">Featured First</option>
+ <option value="price-asc">Price: Low to High</option>
+ <option value="price-desc">Price: High to Low</option>
+ <option value="rating">Highest Rated</option>
+ </select>
+ </div>
+ </div>
+
+ <!-- Category Filter Pills -->
+ <div class="category-pills" id="marketplaceCategoryPills"></div>
+ </div>
+
+ <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+ <p id="resultsCounter" style="font-size:0.9rem; color:var(--brown-medium); font-weight:500;">Showing all products</p>
+ <button class="btn btn-secondary btn-sm" onclick="resetFilters()">Reset Filters</button>
+ </div>
+
+ <div class="products-grid" id="marketplaceProductsGrid"></div>
+ </div>
+ </section>
+
+ <!-- ======================================================================
+ VIEW 3: DEDICATED CATEGORIES VIEW
+ ====================================================================== -->
+ <section id="view-categories" class="view-section section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Browse By Craft</span>
+ <h2>Traditional Craft Categories</h2>
+ <p>Select any category below to discover authentic handmade items crafted by regional specialists.</p>
+ </div>
+ <div class="categories-grid" id="dedicatedCategoriesGrid" style="margin-bottom:3rem;"></div>
+ </div>
+ </section>
+
+ <!-- ======================================================================
+ VIEW 4: WISHLIST VIEW
+ ====================================================================== -->
+ <section id="view-wishlist" class="view-section section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Saved Favorites</span>
+ <h2>Your Craft Wishlist</h2>
+ <p>Keep track of handmade treasures you love and move them to your cart anytime.</p>
+ </div>
+ <div class="products-grid" id="wishlistGrid"></div>
+ </div>
+ </section>
+
+ <!-- ======================================================================
+ VIEW 5: SHOPPING CART & CHECKOUT VIEW
+ ====================================================================== -->
+ <section id="view-cart" class="view-section section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Direct Artisan Checkout</span>
+ <h2>Your Shopping Cart</h2>
+ </div>
+
+ <div id="cartContentArea"></div>
+ </div>
+ </section>
+
+  <!-- ========================================================================
+  VIEW 5B: MY ORDERS (CUSTOMER)
+  ======================================================================== -->
+  <section id="view-my-orders" class="view-section section-pad">
+  <div class="container">
+  <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+  <span class="section-tag">Customer</span>
+  <h2>My Orders</h2>
+  <p>Track your order status and view your purchase history.</p>
+  </div>
+  <div id="myOrdersContent"></div>
+  </div>
+  </section>
+
+ <!-- ======================================================================
+ VIEW 6: ARTISAN DASHBOARD (ARTISAN SECTION)
+ ====================================================================== -->
+ <section id="view-artisan-dashboard" class="view-section section-pad">
+ <div class="container">
+ <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem;">
+ <div>
+ <span class="section-tag">Seller Portal</span>
+ <h2 style="font-size:2rem;">Artisan Studio Dashboard</h2>
+ <p style="color:var(--brown-medium);" id="artisanWelcomeText">Manage your handmade catalog, profile, and customer orders.</p>
+ </div>
+ <button class="btn btn-secondary btn-sm" onclick="logoutUser()">Logout</button>
+ </div>
+
+ <!-- Dashboard Navigation Tabs -->
+ <div class="dashboard-tabs">
+ <button class="dash-tab active" onclick="switchDashboardTab('listings', this)"> My Product Listings</button>
+ <button class="dash-tab" onclick="switchDashboardTab('add-product', this)">- Add / Edit Product</button>
+ <button class="dash-tab" onclick="switchDashboardTab('orders', this)"> Customer Orders</button>
+ <button class="dash-tab" onclick="switchDashboardTab('profile', this)"> Artisan Profile</button>
+ </div>
+
+ <!-- Artisan KPI Summary Strip -->
+ <div class="kpi-grid" id="artisanKpiGrid"></div>
+
+ <!-- Tab 1: My Product Listings -->
+ <div id="dash-tab-listings" class="panel-box" style="display:block;">
+ <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+ <h3>Your Uploaded Handmade Products</h3>
+ <button class="btn btn-primary btn-sm" onclick="prepareNewProductForm()">+ Add New Product</button>
+ </div>
+ <div class="table-wrap" id="artisanProductsTableWrap"></div>
+ </div>
+
+ <!-- Tab 2: Add / Edit Product Form -->
+ <div id="dash-tab-add-product" class="panel-box" style="display:none; max-width:720px;">
+ <h3 id="productFormHeading" style="margin-bottom:1.25rem;">Upload New Handmade Product</h3>
+ <form id="artisanProductForm" onsubmit="saveArtisanProduct(event)">
+ <input type="hidden" id="editProductId">
+ <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+ <div>
+ <label class="filter-label">Product Name *</label>
+ <input type="text" id="prodNameInput" required placeholder="e.g., Hand-Painted Terracotta Diya Set">
+ </div>
+ <div>
+ <label class="filter-label">Category *</label>
+ <select id="prodCategoryInput" required>
+ <option value="Handicrafts">Handicrafts</option>
+ <option value="Handmade Jewellery">Handmade Jewellery</option>
+ <option value="Pottery">Pottery</option>
+ <option value="Paintings">Paintings</option>
+ <option value="Wooden Crafts">Wooden Crafts</option>
+ <option value="Handloom and Textiles">Handloom and Textiles</option>
+ </select>
+ </div>
+ </div>
+
+ <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+ <div>
+ <label class="filter-label">Price (Rs. INR) *</label>
+ <input type="number" id="prodPriceInput" required min="50" max="50000" placeholder="e.g., 1250">
+ </div>
+ <div>
+ <label class="filter-label">Upload Product Image (Local File)</label>
+ <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)">
+ </div>
+ </div>
+
+ <div style="margin-bottom:1rem;">
+ <label class="filter-label">Or Choose a Sample Craft Image / Paste URL</label>
+ <div style="display:flex; gap:0.5rem;">
+ <input type="text" id="prodImageUrlInput" placeholder="https://..." value="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80">
+ <select style="max-width:190px;" onchange="if(this.value) { document.getElementById('prodImageUrlInput').value = this.value; updateProductPreview(); }">
+ <option value="">Quick Presets...</option>
+ <option value="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80">Pottery Vase</option>
+ <option value="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80">Handcrafted Jewellery</option>
+ <option value="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80">Traditional Painting</option>
+ <option value="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80">Handloom Textile</option>
+ <option value="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80">Wooden Craft</option>
+ </select>
+ </div>
+ </div>
+
+ <div style="margin-bottom:1rem;">
+ <img id="prodImagePreview" src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80" alt="Preview" style="width:140px; height:110px; object-fit:cover; border-radius:8px; border:1px solid var(--border-sand);">
+ </div>
+
+ <div style="margin-bottom:1.25rem;">
+ <label class="filter-label">Craft Story & Product Description *</label>
+ <textarea id="prodDescInput" rows="3" required placeholder="Describe the materials, traditional technique, dimensions, and heritage behind this product..."></textarea>
+ </div>
+
+ <div style="display:flex; gap:0.75rem;">
+ <button type="submit" class="btn btn-primary">Save Product to Marketplace</button>
+ <button type="button" class="btn btn-secondary" onclick="switchDashboardTab('listings', document.querySelector('.dash-tab'))">Cancel</button>
+ </div>
+ </form>
+ </div>
+
+ <!-- Tab 3: Customer Orders -->
+ <div id="dash-tab-orders" class="panel-box" style="display:none;">
+ <h3 style="margin-bottom:1.25rem;">Customer Orders Received</h3>
+ <div class="table-wrap" id="artisanOrdersTableWrap"></div>
+ </div>
+
+ <!-- Tab 4: Artisan Profile -->
+ <div id="dash-tab-profile" class="panel-box" style="display:none; max-width:650px;">
+ <h3 style="margin-bottom:1.25rem;">Artisan Workshop Profile</h3>
+ <form onsubmit="saveArtisanProfile(event)">
+ <div style="margin-bottom:1rem;">
+ <label class="filter-label">Master Artisan Name</label>
+ <input type="text" id="profNameInput" required>
+ </div>
+ <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+ <div>
+ <label class="filter-label">Studio / Craft Cluster Name</label>
+ <input type="text" id="profStudioInput" required>
+ </div>
+ <div>
+ <label class="filter-label">Village / City & State</label>
+ <input type="text" id="profLocationInput" required>
+ </div>
+ </div>
+ <div style="margin-bottom:1rem;">
+ <label class="filter-label">Primary Craft Specialty</label>
+ <input type="text" id="profSpecialtyInput" required>
+ </div>
+ <div style="margin-bottom:1.25rem;">
+ <label class="filter-label">Artisan Biography & Heritage Story</label>
+ <textarea id="profBioInput" rows="3" required></textarea>
+ </div>
+ <button type="submit" class="btn btn-primary">Update Profile</button>
+ </form>
+ </div>
+ </div>
+ </section>
+
+ <!-- ======================================================================
+ VIEW 6B: ADMIN DASHBOARD
+ ====================================================================== -->
+ <section id="view-admin" class="view-section section-pad">
+ <div class="container">
+ <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem;">
+ <div>
+ <span class="section-tag">Admin Portal</span>
+ <h2 style="font-size:2rem;">Admin Dashboard</h2>
+ <p style="color:var(--brown-medium);" id="adminWelcomeText">Manage users, artisans, products, orders, categories and platform activity.</p>
+ </div>
+ <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+ <button id="adminResetDemoBtn" class="btn btn-secondary btn-sm" onclick="resetDemoData()">&#8634; Reset Demo Data</button>
+ <button class="btn btn-secondary btn-sm" onclick="logoutUser()">Logout</button>
+ </div>
+ </div>
+ <div class="kpi-grid" id="adminKpiGrid"></div>
+ <div class="dashboard-tabs" id="adminDashboardTabs">
+ <button class="dash-tab active" onclick="switchAdminTab('overview', this)">Overview</button>
+ <button class="dash-tab" onclick="switchAdminTab('users', this)">Users</button>
+ <button class="dash-tab" onclick="switchAdminTab('artisans', this)">Artisans</button>
+ <button class="dash-tab" onclick="switchAdminTab('products', this)">Products</button>
+ <button class="dash-tab" onclick="switchAdminTab('orders', this)">Orders</button>
+ <button class="dash-tab" onclick="switchAdminTab('categories', this)">Categories</button>
+ <button class="dash-tab" onclick="switchAdminTab('activity', this)">Activity</button>
+ </div>
+ <div id="admin-tab-overview" class="panel-box" style="display:block;">
+ <h3 style="margin-bottom:1rem;">Monthly Sales Overview</h3>
+ <div id="adminMonthlySalesWrap" class="table-wrap"></div>
+ <h3 style="margin:1.5rem 0 1rem;">Recent Orders</h3>
+ <div id="adminRecentOrdersWrap" class="table-wrap"></div>
+ </div>
+ <div id="admin-tab-users" class="panel-box" style="display:none;"><h3 style="margin-bottom:1rem;">All Users</h3><div id="adminUsersTableWrap" class="table-wrap"></div></div>
+ <div id="admin-tab-artisans" class="panel-box" style="display:none;"><h3 style="margin-bottom:1rem;">Registered Artisans</h3><div id="adminArtisansTableWrap" class="table-wrap"></div></div>
+ <div id="admin-tab-products" class="panel-box" style="display:none;"><h3 style="margin-bottom:1rem;">All Products</h3><div id="adminProductsTableWrap" class="table-wrap"></div></div>
+ <div id="admin-tab-orders" class="panel-box" style="display:none;"><h3 style="margin-bottom:1rem;">All Orders</h3><div id="adminOrdersTableWrap" class="table-wrap"></div></div>
+ <div id="admin-tab-categories" class="panel-box" style="display:none;">
+ <h3 style="margin-bottom:1rem;">Categories</h3>
+ <form id="adminCategoryForm" onsubmit="saveAdminCategory(event)" style="background:var(--bg-sand); border:1px solid var(--border-sand); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem;">
+ <input type="hidden" id="adminCategoryId">
+ <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0.75rem; align-items:end;">
+ <div><label class="filter-label">Category Name *</label><input type="text" id="adminCategoryName" required placeholder="e.g. Pottery"></div>
+ <div><label class="filter-label">Description</label><input type="text" id="adminCategoryDesc" placeholder="Short description"></div>
+ <div><label class="filter-label">Icon (emoji/text)</label><input type="text" id="adminCategoryIcon" placeholder="e.g. craft"></div>
+ <button type="submit" class="btn btn-primary btn-sm" id="adminCategorySubmitBtn">Save Category</button>
+ </div>
+ </form>
+ <div id="adminCategoriesTableWrap" class="table-wrap"></div>
+ </div>
+ <div id="admin-tab-activity" class="panel-box" style="display:none;"><h3 style="margin-bottom:1rem;">Recent Platform Activity</h3><div id="adminActivityWrap"></div></div>
+ </div>
+ </section>
+ <!-- ======================================================================
+ VIEW 7: ABOUT US PAGE
+ ====================================================================== -->
+ <section id="view-about" class="view-section section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Our Mission & Vision</span>
+ <h2>Bridging Tradition With Digital Empowerment</h2>
+ <p>ARTISAN CONNECT is a dedicated e-commerce initiative designed to solve market-access challenges for rural craftspeople.</p>
+ </div>
+
+ <div class="split-layout" style="align-items:center;">
+ <div class="panel-box">
+ <h3 style="font-size:1.55rem; margin-bottom:1rem;">The Problem We Solve</h3>
+ <p style="color:var(--brown-medium); margin-bottom:1rem;">
+ India is home to over 7 million traditional artisans practicing centuries-old craftsfrom Jaipur Blue Pottery and Madhubani painting to Banarasi handloom weaving and Channapatna lacquerware.
+ </p>
+ <p style="color:var(--brown-medium); margin-bottom:1rem;">
+ However, due to limited digital literacy, geographical isolation, and heavy dependence on middlemen, artisans often receive less than 20% of the final retail price of their creations.
+ </p>
+ <h3 style="font-size:1.35rem; margin:1.25rem 0 0.75rem;">How Artisan Connect Helps</h3>
+ <ul style="padding-left:1.2rem; color:var(--brown-medium); display:flex; flex-direction:column; gap:0.5rem;">
+ <li><strong>Direct Digital Storefront:</strong> Artisans upload products directly with full story attribution.</li>
+ <li><strong>Transparent Fair Pricing:</strong> 100% of product revenue goes directly to the artisan cluster.</li>
+ <li><strong>Authentic Discovery:</strong> Customers explore verified regional crafts with rich provenance.</li>
+ </ul>
+ </div>
+
+ <div>
+ <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?auto=format&fit=crop&w=900&q=80" alt="Indian Artisan at Work" style="border-radius:var(--radius-lg); box-shadow:var(--shadow-md); width:100%; height:410px; object-fit:cover;" onerror="this.src='https://placehold.co/800x500/3E2723/FAF6F0?text=Indian+Artisan+Heritage'">
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ======================================================================
+ VIEW 8: CONTACT US PAGE
+ ====================================================================== -->
+ <section id="view-contact" class="view-section section-pad">
+ <div class="container">
+ <div class="section-header">
+ <span class="section-tag">Get In Touch</span>
+ <h2>Contact Artisan Connect</h2>
+ <p>Have questions about custom bulk craft orders or onboarding an artisan self-help group? Reach out to us.</p>
+ </div>
+
+ <div class="split-layout">
+ <div class="panel-box">
+ <h3 style="margin-bottom:1rem;">Send Us a Message</h3>
+ <form onsubmit="handleContactSubmit(event)">
+ <div style="margin-bottom:1rem;">
+ <label class="filter-label">Your Full Name</label>
+ <input type="text" id="contactName" required placeholder="Enter your name">
+ </div>
+ <div style="margin-bottom:1rem;">
+ <label class="filter-label">Email Address</label>
+ <input type="email" id="contactEmail" required placeholder="you@example.com">
+ </div>
+ <div style="margin-bottom:1rem;">
+ <label class="filter-label">Inquiry Type</label>
+ <select id="contactSubject">
+ <option>Customer Order Support</option>
+ <option>Artisan Onboarding & Cluster Registration</option>
+ <option>Corporate / Bulk Heritage Gifting</option>
+ </select>
+ </div>
+ <div style="margin-bottom:1.25rem;">
+ <label class="filter-label">Message</label>
+ <textarea id="contactMsg" rows="4" required placeholder="Write your message here..."></textarea>
+ </div>
+ <button type="submit" class="btn btn-primary">Send Message</button>
+ </form>
+ </div>
+
+ <div class="panel-box" style="background:var(--bg-sand);">
+ <h3 style="margin-bottom:1rem;">Craft Support Hub</h3>
+ <p style="font-size:0.92rem; color:var(--brown-medium); margin-bottom:1.25rem;">
+ Our regional field coordinators assist artisans with photography, packaging, and logistics across India.
+ </p>
+ <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.92rem;">
+ <div><strong> Headquarters:</strong><br>42 Heritage Craft Lane, Shilparamam Cultural District, Hyderabad, Telangana 500081</div>
+ <div><strong> Artisan Helpline:</strong><br>+91 1800-425-7890 (Toll-Free)</div>
+ <div><strong> Email Support:</strong><br>namaste@artisanconnect.in</div>
+ <div><strong>- Working Hours:</strong><br>Mon Sat: 9:30 AM 6:30 PM IST</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ </main>
+
+ <!-- ========================================================================
+ FOOTER
+ ======================================================================== -->
+ <footer>
+ <div class="container">
+ <div class="footer-grid">
+ <div>
+ <h4 style="font-family:'Playfair Display', serif; font-size:1.3rem;">ARTISAN CONNECT</h4>
+ <p style="font-size:0.88rem; line-height:1.7; margin-bottom:1rem;">
+ An online marketplace dedicated to preserving traditional Indian handicrafts and empowering local artisans with direct digital market access.
+ </p>
+ <span style="font-size:0.78rem; color:#F5B041;"> BTech Final Year Project Showcase</span>
+ </div>
+
+ <div>
+ <h4>Quick Links</h4>
+ <ul>
+ <li><a href="javascript:void(0)" onclick="navigateTo('home')">Home</a></li>
+ <li><a href="javascript:void(0)" onclick="navigateTo('products')">All Products</a></li>
+ <li><a href="javascript:void(0)" onclick="navigateTo('categories')">Categories</a></li>
+ <li><a href="javascript:void(0)" onclick="navigateTo('about')">About Our Mission</a></li>
+ <li><a href="javascript:void(0)" onclick="navigateTo('contact')">Contact Us</a></li>
+ </ul>
+ </div>
+
+ <div>
+ <h4>Craft Categories</h4>
+ <ul>
+ <li><a href="javascript:void(0)" onclick="filterByCategory('Handicrafts')">Handicrafts</a></li>
+ <li><a href="javascript:void(0)" onclick="filterByCategory('Handmade Jewellery')">Handmade Jewellery</a></li>
+ <li><a href="javascript:void(0)" onclick="filterByCategory('Pottery')">Pottery</a></li>
+ <li><a href="javascript:void(0)" onclick="filterByCategory('Paintings')">Paintings</a></li>
+ <li><a href="javascript:void(0)" onclick="filterByCategory('Wooden Crafts')">Wooden Crafts</a></li>
+ <li><a href="javascript:void(0)" onclick="filterByCategory('Handloom and Textiles')">Handloom and Textiles</a></li>
+ </ul>
+ </div>
+
+ <div>
+ <h4>For Artisans & Demo</h4>
+ <p style="font-size:0.86rem; margin-bottom:1rem;">
+ Are you a craftsperson? Register your workshop or test the seller dashboard instantly.
+ </p>
+ <div style="display:flex; flex-direction:column; gap:0.6rem;">
+ <button class="btn btn-primary btn-sm" onclick="openArtisanStudio()">Open Artisan Dashboard</button>
+ <button id="footerResetDemoBtn" class="btn btn-outline-light btn-sm" style="display:none;" onclick="resetDemoData()"> Reset Demo Data</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="footer-bottom">
+ <span> 2026 ARTISAN CONNECT. Crafted with pride for Traditional Indian Artisans.</span>
+ <span>Built with Pure HTML5, CSS3 & Vanilla JavaScript</span>
+ </div>
+ </div>
+ </footer>
+
+ <!-- ========================================================================
+ MODAL 1: PRODUCT DETAILS & CUSTOMER REVIEWS
+ ======================================================================== -->
+ <div class="modal-backdrop" id="productDetailModal" onclick="if(event.target===this) closeModal('productDetailModal')">
+ <div class="modal-box">
+ <button class="modal-close" onclick="closeModal('productDetailModal')" aria-label="Close">-</button>
+ <div id="productDetailBody"></div>
+ </div>
+ </div>
+
+ <!-- ========================================================================
+ MODAL 2: CUSTOMER & ARTISAN LOGIN / REGISTRATION
+ ======================================================================== -->
+ <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeModal('authModal')">
+ <div class="modal-box narrow">
+ <button class="modal-close" onclick="closeModal('authModal')" aria-label="Close">-</button>
+ <div style="text-align:center; margin-bottom:1.25rem;">
+ <span class="section-tag">Welcome to Artisan Connect</span>
+ <h3 style="font-size:1.6rem;">Account Portal</h3>
+ </div>
+
+ <!-- Role Switcher -->
+ <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.5rem; background:var(--bg-sand); padding:0.35rem; border-radius:50px; margin-bottom:1.25rem;">
+ <button id="roleTabCustomer" class="btn btn-sm" style="background:var(--terracotta); color:#FFF;" onclick="switchAuthRole('customer')">Customer</button>
+ <button id="roleTabArtisan" class="btn btn-sm" style="color:var(--brown-deep);" onclick="switchAuthRole('artisan')">Artisan</button>
+ <button id="roleTabAdmin" class="btn btn-sm" style="color:var(--brown-deep);" onclick="switchAuthRole('admin')">Admin</button>
+ </div>
+
+ <!-- Quick One-Click Demo Login -->
+ <div style="background:var(--saffron-light); border:1px dashed var(--terracotta); border-radius:var(--radius-sm); padding:0.85rem; margin-bottom:1.25rem; text-align:center;">
+ <p style="font-size:0.8rem; color:var(--brown-medium); margin-bottom:0.55rem; font-weight:500;">
+ Quick demo login:
+ </p>
+ <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+ <button type="button" class="btn btn-secondary btn-sm" onclick="demoLogin('customer')">Demo Customer</button>
+ <button type="button" class="btn btn-primary btn-sm" onclick="demoLogin('artisan')">Demo Artisan</button>
+ <button type="button" class="btn btn-secondary btn-sm" id="demoAdminBtn" onclick="demoLogin('admin')">Demo Admin</button>
+ </div>
+ </div>
+
+ <!-- Mode Switcher (Login vs Register) -->
+ <!-- Mode Switcher (Login vs Register) -->
+ <div id="authModeSwitch" style="display:flex; justify-content:center; gap:1.5rem; margin-bottom:1.1rem; border-bottom:1px solid var(--border-sand); padding-bottom:0.5rem;">
+ <button id="modeLoginBtn" type="button" style="font-weight:700; color:var(--terracotta); background:none; border:none; cursor:pointer; font-size:0.95rem;" onclick="switchAuthMode('login')">Sign In</button>
+ <button id="modeRegisterBtn" type="button" style="font-weight:500; color:var(--brown-medium); background:none; border:none; cursor:pointer; font-size:0.95rem;" onclick="switchAuthMode('register')">Create Account</button>
+ </div>
+ <form id="authForm" onsubmit="handleAuthSubmit(event)">
+ <div id="registerFields" style="display:none;">
+ <div style="margin-bottom:0.85rem;">
+ <label class="filter-label">Full Name *</label>
+ <input type="text" id="authNameInput" placeholder="e.g., Ananya Sharma">
+ </div>
+ <div id="artisanExtraFields" style="display:none;">
+ <div style="margin-bottom:0.85rem;">
+ <label class="filter-label">Studio / Craft Cluster Name *</label>
+ <input type="text" id="authStudioInput" placeholder="e.g., Kutch Heritage Crafts">
+ </div>
+ <div style="margin-bottom:0.85rem;">
+ <label class="filter-label">City & State *</label>
+ <input type="text" id="authLocationInput" placeholder="e.g., Bhuj, Gujarat">
+ </div>
+ <div style="margin-bottom:0.85rem;">
+ <label class="filter-label">Craft Specialty *</label>
+ <input type="text" id="authSpecialtyInput" placeholder="e.g., Handloom & Mirror Embroidery">
+ </div>
+ </div>
+ </div>
+
+ <div style="margin-bottom:0.85rem;">
+ <label class="filter-label">Email Address *</label>
+ <input type="email" id="authEmailInput" required placeholder="name@example.com">
+ </div>
+
+ <div style="margin-bottom:1.25rem;">
+ <label class="filter-label">Password *</label>
+ <input type="password" id="authPasswordInput" required placeholder="">
+ </div>
+
+ <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Sign In</button>
+ </form>
+ </div>
+ </div>
+
+ <!-- ========================================================================
+ MODAL 3: PLACE ORDER CHECKOUT MODAL
+ ======================================================================== -->
+ <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeModal('checkoutModal')">
+ <div class="modal-box narrow">
+ <button class="modal-close" onclick="closeModal('checkoutModal')" aria-label="Close">-</button>
+ <span class="section-tag">Final Step</span>
+ <h3 style="font-size:1.55rem; margin-bottom:0.4rem;">Complete Your Order</h3>
+ <p style="font-size:0.88rem; color:var(--brown-medium); margin-bottom:1.25rem;">
+ Your order goes directly to the artisans for handcrafted packaging and dispatch.
+ </p>
+
+ <form onsubmit="confirmPlaceOrder(event)">
+ <div style="margin-bottom:0.9rem;">
+ <label class="filter-label">Recipient Full Name *</label>
+ <input type="text" id="orderCustName" required placeholder="Full Name">
+ </div>
+ <div style="margin-bottom:0.9rem;">
+ <label class="filter-label">Phone Number *</label>
+ <input type="tel" id="orderCustPhone" required placeholder="+91 98765 43210">
+ </div>
+ <div style="margin-bottom:0.9rem;">
+ <label class="filter-label">Complete Delivery Address *</label>
+ <textarea id="orderCustAddress" rows="3" required placeholder="House/Flat No., Street, City, State, PIN Code"></textarea>
+ </div>
+ <div style="margin-bottom:1.25rem;">
+ <label class="filter-label">Payment Method</label>
+ <select id="orderPaymentMethod">
+ <option>UPI / QR Instant Transfer (0% Fee)</option>
+ <option>Cash on Delivery (COD)</option>
+ <option>Debit / Credit Card</option>
+ </select>
+ </div>
+ <div style="background:var(--bg-sand); padding:0.9rem; border-radius:var(--radius-sm); margin-bottom:1.25rem; display:flex; justify-content:space-between; font-weight:700;">
+ <span>Total Payable:</span>
+ <span style="color:var(--terracotta);" id="checkoutTotalDisplay">0</span>
+ </div>
+ <button type="submit" class="btn btn-primary" style="width:100%;">Confirm & Place Order</button>
+ </form>
+ </div>
+ </div>
+
+ <!-- Toast Notification Container -->
+ <div class="toast-container" id="toastContainer"></div>
+
+ <!-- ========================================================================
+ VANILLA JAVASCRIPT APPLICATION LOGIC
+ ======================================================================== -->
+ <!-- Application Scripts (order matters: globals/shared first) -->
+ <script src="/js/api.js"></script>
+ <script src="/js/ui.js"></script>
+ <script src="/js/auth.js"></script>
+ <script src="/js/products.js"></script>
+ <script src="/js/cart.js"></script>
+  <script src="/js/orders.js"></script>
+ <script src="/js/wishlist.js"></script>
+ <script src="/js/artisan.js"></script>
+ <script src="/js/admin.js"></script>
+ <script src="/js/app.js"></script>
+</body>
+</html>

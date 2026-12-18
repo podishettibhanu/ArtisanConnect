@@ -1,0 +1,58 @@
+# Compiled / build output
+/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+dependency-reduced-pom.xml
+release.properties
+
+# Logs
+*.log
+logs/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Spring Boot / local config
+application-local.properties
+application-local.yml
+.env
+.env.*
+
+# Uploaded runtime files (keep folder structure if needed, but not user uploads)
+/uploads/
+uploads/
+
+# H2 / local DB files
+*.mv.db
+*.trace.db
+/data/
+
+# Node (if any tooling is added later)
+node_modules/
+dist/
+
+# Test / coverage
+/coverage/
+.jacoco/
+surefire-reports/
